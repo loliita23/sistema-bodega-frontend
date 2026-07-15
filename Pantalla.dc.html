@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/i-witown-design-system-c1052921-7b62-49a4-a1e2-bc31b7b1bdf5/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/i-witown-design-system-c1052921-7b62-49a4-a1e2-bc31b7b1bdf5/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/i-witown-design-system-c1052921-7b62-49a4-a1e2-bc31b7b1bdf5/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/i-witown-design-system-c1052921-7b62-49a4-a1e2-bc31b7b1bdf5/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/i-witown-design-system-c1052921-7b62-49a4-a1e2-bc31b7b1bdf5/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/i-witown-design-system-c1052921-7b62-49a4-a1e2-bc31b7b1bdf5/styles.css">
+  <script src="_ds/i-witown-design-system-c1052921-7b62-49a4-a1e2-bc31b7b1bdf5/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root{--iw-plum:#17171a;--iw-plum-dark:#0c0c0e;--iw-plum-darkest:#0a0a0b;--iw-ink-cool:#040405;--iw-orange:#17171a;--iw-amber:#17171a;--iw-orange-red:#e0341d;--iw-yellow:#ffd100;--iw-cream:#f4f4f5;--iw-off-white:#f7f7f8;--iw-sand:#e6e6ea;--iw-brown:#4b4b52;--iw-slate-700:#2a2a2e;--iw-slate-500:#8a8a93;--iw-white:#fff;--surface-base:#f4f4f5;--surface-card:#fff;--surface-muted:#f7f7f8;--surface-sunken:#eeeef0;--surface-inverse:#17171a;--surface-inverse-deep:#0a0a0b;--text-primary:#17171a;--text-secondary:#4b4b52;--text-muted:#8a8a93;--text-on-dark:#f4f4f5;--text-on-accent:#fff;--brand-primary:#17171a;--brand-accent:#17171a;--color-success:#15774f;--color-warning:#c79200;--color-danger:#e0341d;--color-highlight:#ffd100;--border-subtle:#e6e6ea;--border-strong:rgba(0,0,0,.16);--focus-ring:rgba(255,209,0,.5);--radius-xs:4px;--radius-sm:6px;--radius-md:9px;--radius-lg:12px;--radius-xl:16px;--radius-2xl:20px;--radius-pill:999px;--shadow-xs:0 1px 2px rgba(20,20,25,.06);--shadow-sm:0 2px 6px rgba(20,20,25,.07);--shadow-md:0 6px 20px rgba(20,20,25,.10);--shadow-lg:0 18px 44px rgba(20,20,25,.16);--shadow-accent:0 6px 18px rgba(20,20,25,.20);--font-display:'Space Grotesk',system-ui,sans-serif;--font-body:'Manrope',system-ui,sans-serif;--type-display-font:'Space Grotesk',sans-serif;--type-heading-font:'Space Grotesk',sans-serif;--type-body-font:'Manrope',sans-serif;}
+    button{border-radius:12px !important;}
+    .iwbc{background-image:repeating-linear-gradient(90deg,var(--iw-plum-darkest) 0,var(--iw-plum-darkest) 1px,transparent 1px,transparent 3px,var(--iw-plum-darkest) 3px,var(--iw-plum-darkest) 5px,transparent 5px,transparent 6px,var(--iw-plum-darkest) 6px,var(--iw-plum-darkest) 9px,transparent 9px,transparent 11px);}
+    .iwscan-line{position:absolute;left:8%;right:8%;height:3px;background:var(--iw-yellow);box-shadow:0 0 12px var(--iw-yellow);border-radius:2px;animation:iwscan 1.6s var(--ease-out) infinite;}
+    @keyframes iwscan{0%{top:16%;opacity:.2}50%{top:80%;opacity:1}100%{top:16%;opacity:.2}}
+    .iwrow:hover{background:var(--iw-off-white)!important;}
+    @keyframes iwpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-body);color:var(--text-primary);min-height:100%;">
+
+<!-- ══════════════ ESCANEAR (HOME) ══════════════ -->
+<sc-if value="{{ isScan }}" hint-placeholder-val="{{ true }}">
+<div style="padding:22px 20px 28px;display:flex;flex-direction:column;gap:20px;">
+  <div style="display:flex;flex-direction:column;gap:4px;">
+    <span style="font:700 11px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--iw-orange);">Local {{ user }}</span>
+    <h1 style="margin:0;font:700 26px/1.1 var(--font-display);color:var(--text-primary);">Escanear producto</h1>
+    <p style="margin:0;color:var(--text-muted);font-size:14px;">Escanea un código de barras para registrar una compra o venta.</p>
+  </div>
+
+  <!-- scan hero -->
+  <div style="position:relative;background:var(--iw-plum);border-radius:var(--radius-xl);padding:26px 22px;box-shadow:var(--shadow-md);overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 80% 0%,rgba(255,209,0,.16),transparent 60%);"></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);border-radius:var(--radius-md);padding:14px 16px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--iw-yellow)" stroke-width="2" stroke-linecap="round"><path d="M3 5v14M7 5v14M11 5v14M15 5v14M19 5v14"/></svg>
+        <div style="flex:1;color:var(--iw-cream);opacity:.7;font-size:15px;">Esperando código…</div>
+        <div style="width:9px;height:9px;border-radius:50%;background:var(--iw-yellow);box-shadow:0 0 0 4px rgba(255,209,0,.35);animation:iwscan 1.4s ease-in-out infinite;"></div>
+      </div>
+      <div onClick="{{ onCamera }}" style="cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--iw-yellow);color:#17171a;font:600 17px var(--font-display);padding:16px;border-radius:var(--radius-pill);box-shadow:var(--shadow-accent);" style-active="transform:scale(.96)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        Abrir cámara
+      </div>
+    </div>
+  </div>
+
+  <!-- quick codes -->
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <span style="font:700 12px var(--font-body);color:var(--text-secondary);">O toca un código de ejemplo</span>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <sc-for list="{{ scanChips }}" as="chip" hint-placeholder-count="6">
+        <div onClick="{{ chip.onClick }}" style="cursor:pointer;display:flex;flex-direction:column;gap:2px;background:var(--surface-card);border:1.5px solid var(--border-subtle);border-radius:var(--radius-md);padding:9px 13px;" style-hover="border-color:var(--iw-orange)">
+          <span style="font:700 12px ui-monospace,monospace;color:var(--text-primary);">{{ chip.code }}</span>
+          <span style="font-size:11px;color:var(--text-muted);">{{ chip.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ══════════════ RESULTADO DE ESCANEO ══════════════ -->
+<sc-if value="{{ isResult }}" hint-placeholder-val="{{ true }}">
+<div style="padding:18px 20px 26px;display:flex;flex-direction:column;gap:18px;max-width:520px;margin:0 auto;width:100%;box-sizing:border-box;">
+  <div onClick="{{ backToScan }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:14px;font-weight:600;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg> Escanear otro
+  </div>
+
+  <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);overflow:hidden;">
+    <div style="display:flex;gap:6px;align-items:center;background:var(--iw-off-white);padding:10px 18px;border-bottom:1px solid var(--border-subtle);">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span style="font:700 12px var(--font-body);color:var(--color-success);letter-spacing:.03em;">Producto reconocido</span>
+      <span style="margin-left:auto;font:600 12px ui-monospace,monospace;color:var(--text-muted);">{{ scanned.code }}</span>
+    </div>
+    <div style="padding:22px 20px;display:flex;flex-direction:column;gap:18px;">
+      <div style="display:flex;gap:16px;align-items:center;">
+        <div style="width:74px;height:74px;flex:none;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--iw-cream),var(--iw-sand));display:flex;align-items:center;justify-content:center;">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="var(--iw-plum)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5h14l2 5v5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1H7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M5 8V6a2 2 0 0 1 2-2h4"/></svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <span style="font:600 11px var(--font-body);color:var(--iw-orange);text-transform:uppercase;letter-spacing:.06em;">{{ scanned.brand }}</span>
+          <span style="font:700 19px/1.15 var(--font-display);color:var(--text-primary);">{{ scanned.name }}</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="background:var(--iw-plum);color:#fff;font:700 13px var(--font-display);padding:3px 12px;border-radius:var(--radius-pill);">Talla {{ scanned.talla }}</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;">
+        <div style="flex:1;background:var(--iw-off-white);border-radius:var(--radius-md);padding:12px 14px;">
+          <div style="font-size:11px;color:var(--text-muted);font-weight:600;">Precio</div>
+          <div style="font:700 20px var(--font-display);color:var(--text-primary);">{{ scanned.priceFmt }}</div>
+        </div>
+        <div style="flex:1;background:var(--iw-off-white);border-radius:var(--radius-md);padding:12px 14px;">
+          <div style="font-size:11px;color:var(--text-muted);font-weight:600;">Stock talla {{ scanned.talla }}</div>
+          <div style="font:700 20px var(--font-display);color:{{ scanned.stockColor }};">{{ scanned.sizeStock }} pares</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;">
+    <div onClick="{{ onReturn }}" style="cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--iw-plum);color:#fff;padding:20px;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);" style-active="transform:scale(.97)">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 5 5v3"/></svg>
+      <span style="font:700 18px var(--font-display);">Devolución</span>
+      <span style="font-size:12px;opacity:.7;">Entra stock</span>
+    </div>
+    <div onClick="{{ onSell }}" style="cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--iw-yellow);color:#17171a;padding:20px;border-radius:var(--radius-lg);box-shadow:var(--shadow-accent);" style-active="transform:scale(.97)">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span style="font:700 18px var(--font-display);">Venta</span>
+      <span style="font-size:12px;opacity:.85;">Sale stock</span>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ══════════════ FORMULARIO COMPRA ══════════════ -->
+<sc-if value="{{ isBuy }}" hint-placeholder-val="{{ true }}">
+<div style="padding:18px 20px 26px;display:flex;flex-direction:column;gap:18px;max-width:520px;margin:0 auto;width:100%;box-sizing:border-box;">
+  <div onClick="{{ backToResult }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:14px;font-weight:600;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg> Volver
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span style="background:var(--iw-plum);color:#fff;font:700 12px var(--font-display);padding:5px 14px;border-radius:var(--radius-pill);">COMPRA</span>
+    <h1 style="margin:0;font:700 22px var(--font-display);">Registrar compra</h1>
+  </div>
+  <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-sm);">
+    <div style="flex:1;"><div style="font:700 15px var(--font-display);">{{ scanned.name }}</div><div style="font-size:13px;color:var(--text-muted);">Talla {{ scanned.talla }} · Stock actual {{ scanned.sizeStock }}</div></div>
+    <span style="font:600 12px ui-monospace,monospace;color:var(--text-muted);">{{ scanned.code }}</span>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <label style="font:700 13px var(--font-body);color:var(--text-secondary);">Cantidad</label>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div onClick="{{ decBuy }}" style="cursor:pointer;width:52px;height:52px;border-radius:var(--radius-md);background:var(--surface-card);border:1.5px solid var(--border-subtle);display:flex;align-items:center;justify-content:center;font:700 24px var(--font-display);color:var(--iw-plum);" style-active="transform:scale(.94)">–</div>
+      <div style="flex:1;text-align:center;font:700 34px var(--font-display);color:var(--text-primary);">{{ buyQty }}</div>
+      <div onClick="{{ incBuy }}" style="cursor:pointer;width:52px;height:52px;border-radius:var(--radius-md);background:var(--iw-plum);color:#fff;display:flex;align-items:center;justify-content:center;font:700 24px var(--font-display);" style-active="transform:scale(.94)">+</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <label style="font:700 13px var(--font-body);color:var(--text-secondary);">Costo unitario</label>
+    <div style="display:flex;align-items:center;gap:10px;background:var(--surface-card);border:1.5px solid var(--border-subtle);border-radius:var(--radius-md);padding:14px 16px;">
+      <span style="font:700 18px var(--font-display);color:var(--text-muted);">$</span>
+      <input value="{{ buyCostStr }}" onInput="{{ onBuyCost }}" style="flex:1;border:none;outline:none;background:transparent;font:700 18px var(--font-display);color:var(--text-primary);width:100%;" />
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+    </div>
+    <span style="font-size:12px;color:var(--text-muted);">Precargado del último costo · editable</span>
+  </div>
+
+  <div style="background:var(--iw-off-white);border-radius:var(--radius-md);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-weight:700;color:var(--text-secondary);">Nuevo stock talla {{ scanned.talla }}</span>
+    <span style="font:700 20px var(--font-display);color:var(--color-success);">{{ buyNewStock }} pares</span>
+  </div>
+
+  <x-import component-from-global-scope="IWITOWNDesignSystem_c10529.Button" variant="primary" size="lg" full-width="{{ true }}" onClick="{{ confirmBuy }}" hint-size="100%,54px">Confirmar compra</x-import>
+</div>
+</sc-if>
+
+<!-- ══════════════ FORMULARIO VENTA ══════════════ -->
+<sc-if value="{{ isSell }}" hint-placeholder-val="{{ true }}">
+<div style="padding:18px 20px 26px;display:flex;flex-direction:column;gap:18px;max-width:520px;margin:0 auto;width:100%;box-sizing:border-box;">
+  <div onClick="{{ backToResult }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:14px;font-weight:600;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg> Volver
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span style="background:{{ sellTagBg }};color:{{ sellTagText }};font:700 12px var(--font-display);padding:5px 14px;border-radius:var(--radius-pill);">{{ sellTag }}</span>
+    <h1 style="margin:0;font:700 22px var(--font-display);">{{ sellTitle }}</h1>
+  </div>
+  <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-sm);">
+    <div style="flex:1;"><div style="font:700 15px var(--font-display);">{{ scanned.name }}</div><div style="font-size:13px;color:var(--text-muted);">Talla {{ scanned.talla }} · {{ scanned.priceFmt }} · Stock {{ scanned.sizeStock }}</div></div>
+    <span style="font:600 12px ui-monospace,monospace;color:var(--text-muted);">{{ scanned.code }}</span>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <label style="font:700 13px var(--font-body);color:var(--text-secondary);">Cantidad</label>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div onClick="{{ decSell }}" style="cursor:pointer;width:52px;height:52px;border-radius:var(--radius-md);background:var(--surface-card);border:1.5px solid var(--border-subtle);display:flex;align-items:center;justify-content:center;font:700 24px var(--font-display);color:var(--iw-plum);" style-active="transform:scale(.94)">–</div>
+      <div style="flex:1;text-align:center;font:700 34px var(--font-display);color:var(--text-primary);">{{ sellQty }}</div>
+      <div onClick="{{ incSell }}" style="cursor:pointer;width:52px;height:52px;border-radius:var(--radius-md);background:var(--iw-orange);color:#fff;display:flex;align-items:center;justify-content:center;font:700 24px var(--font-display);" style-active="transform:scale(.94)">+</div>
+    </div>
+  </div>
+
+  <sc-if value="{{ isReturn }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <label style="font:700 13px var(--font-body);color:var(--text-secondary);">Razón de la devolución</label>
+    <div style="position:relative;">
+      <select value="{{ returnReason }}" onChange="{{ onReturnReason }}" style="width:100%;box-sizing:border-box;appearance:none;-webkit-appearance:none;cursor:pointer;background:var(--surface-card);border:1.5px solid var(--iw-plum);border-radius:var(--radius-md);padding:14px 44px 14px 16px;font:600 15px var(--font-body);color:var(--text-primary);outline:none;">
+        <option value="Talla incorrecta">Talla incorrecta</option>
+        <option value="No se envió a domicilio">No se envió a domicilio</option>
+        <option value="No la recogió el cliente">No la recogió el cliente</option>
+      </select>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--iw-plum)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </div>
+  </sc-if>
+
+  <div style="background:var(--iw-off-white);border-radius:var(--radius-md);padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-weight:700;color:var(--text-secondary);">Total</span>
+      <span style="font:700 20px var(--font-display);color:var(--text-primary);">{{ sellTotalFmt }}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-subtle);padding-top:8px;">
+      <span style="font-weight:700;color:var(--text-secondary);">Nuevo stock talla {{ scanned.talla }}</span>
+      <span style="font:700 20px var(--font-display);color:{{ sellStockColor }};">{{ sellNewStock }} pares</span>
+    </div>
+  </div>
+
+  <div onClick="{{ confirmSell }}" style="cursor:pointer;text-align:center;background:{{ sellTagBg }};color:{{ sellTagText }};font:600 17px var(--font-display);padding:16px;border-radius:var(--radius-pill);box-shadow:var(--shadow-md);" style-active="transform:scale(.97)">{{ sellCta }}</div>
+</div>
+</sc-if>
+
+<!-- ══════════════ CONFIRMACIÓN ══════════════ -->
+<sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ true }}">
+<div style="padding:40px 24px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;max-width:460px;margin:0 auto;">
+  <div style="width:96px;height:96px;border-radius:50%;background:{{ cmBg }};display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);animation:iwpop .4s var(--ease-spring);">
+    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px;">
+    <h1 style="margin:0;font:700 26px var(--font-display);color:var(--text-primary);">{{ cmTitle }}</h1>
+    <p style="margin:0;color:var(--text-muted);font-size:15px;">{{ cmSub }}</p>
+  </div>
+  <div style="width:100%;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden;">
+    <div style="display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border-subtle);"><span style="color:var(--text-muted);">Producto</span><span style="font-weight:700;">{{ lastMove.ref }}</span></div>
+    <div style="display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border-subtle);"><span style="color:var(--text-muted);">Talla · Cantidad</span><span style="font-weight:700;">{{ lastMove.talla }} · {{ lastMove.qty }}</span></div>
+    <div style="display:flex;justify-content:space-between;padding:16px 18px;background:var(--iw-off-white);"><span style="color:var(--text-secondary);font-weight:700;">Nuevo stock</span><span style="font:700 22px var(--font-display);color:{{ cmBg }};">{{ lastMove.newStock }} pares</span></div>
+  </div>
+  <span style="font-size:13px;color:var(--text-muted);">Volviendo al escaneo…</span>
+</div>
+</sc-if>
+
+<!-- ══════════════ NUEVA REFERENCIA ══════════════ -->
+<sc-if value="{{ isNewRef }}" hint-placeholder-val="{{ true }}">
+<div style="padding:18px 20px 32px;display:flex;flex-direction:column;gap:20px;max-width:760px;margin:0 auto;width:100%;box-sizing:border-box;">
+  <div onClick="{{ backToInv }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:14px;font-weight:600;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg> Inventario
+  </div>
+  <h1 style="margin:0;font:700 24px var(--font-display);">Nueva referencia</h1>
+
+  <div style="display:flex;flex-wrap:wrap;gap:14px;">
+    <div style="flex:1 1 100%;min-width:0;"><x-import component-from-global-scope="IWITOWNDesignSystem_c10529.Input" label="Nombre de la referencia" placeholder="Ej. Nike Air Max 90" hint-size="100%,72px" style="width:100%;"></x-import></div>
+    <div style="flex:1 1 200px;min-width:0;"><x-import component-from-global-scope="IWITOWNDesignSystem_c10529.Input" label="Código interno" placeholder="AM90-BLK" hint-size="100%,72px" style="width:100%;"></x-import></div>
+    <div style="flex:1 1 200px;min-width:0;"><x-import component-from-global-scope="IWITOWNDesignSystem_c10529.Input" label="Stock mínimo" placeholder="3" hint-size="100%,72px" style="width:100%;"></x-import></div>
+    <div style="flex:1 1 200px;min-width:0;"><x-import component-from-global-scope="IWITOWNDesignSystem_c10529.Input" label="Precio de venta" placeholder="$459.900" hint-size="100%,72px" style="width:100%;"></x-import></div>
+    <div style="flex:1 1 200px;min-width:0;"><x-import component-from-global-scope="IWITOWNDesignSystem_c10529.Input" label="Costo de compra" placeholder="$268.000" hint-size="100%,72px" style="width:100%;"></x-import></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <label style="font:700 13px var(--font-body);color:var(--text-secondary);">Tallas disponibles</label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <sc-for list="{{ sizeToggles }}" as="s" hint-placeholder-count="10">
+        <div onClick="{{ s.onClick }}" style="cursor:pointer;width:52px;height:52px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font:700 17px var(--font-display);background:{{ s.bg }};color:{{ s.color }};border:1.5px solid {{ s.border }};transition:all var(--dur-fast) var(--ease-out);" style-active="transform:scale(.93)">{{ s.talla }}</div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <label style="font:700 13px var(--font-body);color:var(--text-secondary);">Códigos de barras a imprimir</label>
+      <span style="font-size:12px;color:var(--text-muted);">{{ barcodeCount }} tallas</span>
+    </div>
+    <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);">
+      <div style="display:grid;grid-template-columns:1fr 2.4fr;background:var(--iw-plum);color:var(--iw-cream);font:700 12px var(--font-body);padding:11px 18px;letter-spacing:.03em;"><span>Talla</span><span>Código de barras</span></div>
+      <sc-for list="{{ barcodeRows }}" as="b" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:1fr 2.4fr;align-items:center;padding:12px 18px;border-bottom:1px solid var(--border-subtle);">
+          <span style="font:700 18px var(--font-display);color:var(--iw-plum);">{{ b.talla }}</span>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="iwbc" style="height:44px;width:100%;max-width:230px;border-radius:4px;opacity:.9;"></div>
+            <span style="font:600 12px ui-monospace,monospace;color:var(--text-muted);letter-spacing:.06em;">{{ b.code }}</span>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ noSizes }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:28px;text-align:center;color:var(--text-muted);font-size:14px;">Selecciona al menos una talla para generar los códigos.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <x-import component-from-global-scope="IWITOWNDesignSystem_c10529.Button" variant="primary" size="lg" onClick="{{ backToInv }}" hint-size="180px,54px">Guardar referencia</x-import>
+    <x-import component-from-global-scope="IWITOWNDesignSystem_c10529.Button" variant="outline" size="lg" hint-size="160px,54px">Imprimir códigos</x-import>
+  </div>
+</div>
+</sc-if>
+
+<!-- ══════════════ INVENTARIO ══════════════ -->
+<sc-if value="{{ isInventory }}" hint-placeholder-val="{{ true }}">
+<div style="padding:18px 20px 28px;display:flex;flex-direction:column;gap:16px;">
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <h1 style="margin:0;font:700 24px var(--font-display);flex:1;">Inventario</h1>
+    <div onClick="{{ openLock }}" style="cursor:pointer;display:flex;align-items:center;gap:6px;background:{{ lockBg }};color:{{ lockColor }};border:1.5px solid {{ lockBorder }};border-radius:var(--radius-pill);padding:7px 13px;font:700 12px var(--font-body);" style-active="transform:scale(.96)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="{{ lockPath }}"/></svg>
+      {{ lockLabel }}
+    </div>
+    <div onClick="{{ onNewRef }}" style="cursor:pointer;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--iw-orange),var(--iw-amber));color:#fff;border-radius:var(--radius-pill);padding:9px 16px;font:700 13px var(--font-display);box-shadow:var(--shadow-accent);" style-active="transform:scale(.96)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Nueva
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:10px;background:var(--surface-card);border:1.5px solid var(--border-subtle);border-radius:var(--radius-md);padding:11px 15px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+    <input value="{{ invSearch }}" onInput="{{ onInvSearch }}" placeholder="Buscar referencia o código…" style="flex:1;border:none;outline:none;background:transparent;font:500 15px var(--font-body);color:var(--text-primary);" />
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:120px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:12px 14px;"><div style="font-size:11px;color:var(--text-muted);font-weight:700;">Stock total</div><div style="font:700 22px var(--font-display);">{{ stats.stockTotal }}</div></div>
+    <div style="flex:1;min-width:120px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:12px 14px;"><div style="font-size:11px;color:var(--text-muted);font-weight:700;">Referencias</div><div style="font:700 22px var(--font-display);">{{ invCount }}</div></div>
+    <div style="flex:1;min-width:120px;background:{{ alertBg }};border:1px solid {{ alertBorder }};border-radius:var(--radius-md);padding:12px 14px;"><div style="font-size:11px;color:var(--color-danger);font-weight:700;">Stock bajo</div><div style="font:700 22px var(--font-display);color:var(--color-danger);">{{ stats.alertCount }}</div></div>
+  </div>
+
+  <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden;">
+    <sc-for list="{{ invRows }}" as="r" hint-placeholder-count="8">
+      <div class="iwrow" style="padding:14px 16px;border-bottom:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="flex:1;min-width:0;"><div style="font:700 15px var(--font-display);color:var(--text-primary);">{{ r.name }}</div><div style="font:600 11px ui-monospace,monospace;color:var(--text-muted);">{{ r.code }} · {{ r.priceFmt }}<span style="color:var(--iw-orange);"> {{ r.costLabel }}</span></div></div>
+          <span style="background:{{ r.statusBg }};color:{{ r.statusColor }};font:700 11px var(--font-body);padding:4px 11px;border-radius:var(--radius-pill);white-space:nowrap;">{{ r.statusLabel }}</span>
+          <div style="text-align:right;min-width:52px;"><div style="font:700 18px var(--font-display);color:{{ r.totalColor }};">{{ r.totalStock }}</div><div style="font-size:10px;color:var(--text-muted);">mín {{ r.minStock }}</div></div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="10">
+            <div style="display:flex;flex-direction:column;align-items:center;min-width:34px;background:{{ c.bg }};border:1px solid {{ c.border }};border-radius:8px;padding:3px 6px;">
+              <span style="font-size:10px;color:var(--text-muted);font-weight:700;">{{ c.talla }}</span>
+              <span style="font:700 13px var(--font-display);color:{{ c.color }};">{{ c.stock }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<!-- ══════════════ HISTORIAL ══════════════ -->
+<sc-if value="{{ isHistory }}" hint-placeholder-val="{{ true }}">
+<div style="padding:18px 20px 28px;display:flex;flex-direction:column;gap:16px;">
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <h1 style="margin:0;font:700 24px var(--font-display);flex:1;">Historial</h1>
+    <div onClick="{{ openLock }}" style="cursor:pointer;display:flex;align-items:center;gap:6px;background:{{ lockBg }};color:{{ lockColor }};border:1.5px solid {{ lockBorder }};border-radius:var(--radius-pill);padding:7px 13px;font:700 12px var(--font-body);" style-active="transform:scale(.96)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="{{ lockPath }}"/></svg>
+      {{ lockLabel }}
+    </div>
+    <div onClick="{{ exportCsv }}" style="cursor:pointer;display:flex;align-items:center;gap:6px;background:var(--iw-plum);color:#fff;border-radius:var(--radius-pill);padding:9px 16px;font:700 13px var(--font-display);" style-active="transform:scale(.96)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Exportar
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:8px;background:var(--surface-card);border:1.5px solid var(--border-subtle);border-radius:var(--radius-md);padding:9px 13px;flex:1;min-width:180px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input value="{{ histSearch }}" onInput="{{ onHistSearch }}" placeholder="Referencia o código…" style="flex:1;border:none;outline:none;background:transparent;font:500 14px var(--font-body);" />
+    </div>
+    <sc-for list="{{ typeFilters }}" as="f" hint-placeholder-count="4">
+      <div onClick="{{ f.onClick }}" style="cursor:pointer;background:{{ f.bg }};color:{{ f.color }};border:1.5px solid {{ f.border }};border-radius:var(--radius-pill);padding:9px 15px;font:700 13px var(--font-body);" style-active="transform:scale(.96)">{{ f.label }}</div>
+    </sc-for>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:7px;background:var(--surface-card);border:1.5px solid var(--border-subtle);border-radius:var(--radius-md);padding:8px 13px;font:600 13px var(--font-body);color:var(--text-secondary);">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg> Fecha: Todas
+    </div>
+    <div style="display:flex;align-items:center;gap:7px;background:var(--surface-card);border:1.5px solid var(--border-subtle);border-radius:var(--radius-md);padding:8px 13px;font:600 13px var(--font-body);color:var(--text-secondary);">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l6-4 6 4v13"/></svg> Local: Ambos
+    </div>
+    <div style="display:flex;align-items:center;gap:7px;background:var(--surface-card);border:1.5px solid var(--border-subtle);border-radius:var(--radius-md);padding:8px 13px;font:600 13px var(--font-body);color:var(--text-secondary);">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Usuario: Todos
+    </div>
+  </div>
+
+  <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow-x:auto;">
+    <div style="min-width:640px;">
+      <div style="display:grid;grid-template-columns:96px 84px 1.6fr 52px 56px 64px 84px 92px {{ utilCol }};background:var(--iw-plum);color:var(--iw-cream);font:700 11px var(--font-body);padding:11px 16px;letter-spacing:.02em;gap:6px;">
+        <span>Fecha</span><span>Tipo</span><span>Referencia</span><span>Talla</span><span>Cant.</span><span>Local</span><span>Usuario</span><span style="text-align:right;">Total</span><span style="text-align:right;{{ utilShow }}">Utilidad</span>
+      </div>
+      <sc-for list="{{ histRows }}" as="m" hint-placeholder-count="10">
+        <div class="iwrow" style="display:grid;grid-template-columns:96px 84px 1.6fr 52px 56px 64px 84px 92px {{ utilCol }};align-items:center;padding:11px 16px;border-bottom:1px solid var(--border-subtle);font-size:13px;gap:6px;">
+          <span style="color:var(--text-muted);font-size:12px;">{{ m.date }}</span>
+          <span style="background:{{ m.tone }};color:#fff;font:700 10px var(--font-body);padding:3px 8px;border-radius:var(--radius-pill);text-align:center;justify-self:start;">{{ m.type }}</span>
+          <span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ m.ref }}</span>
+          <span>{{ m.talla }}</span>
+          <span style="font-weight:700;color:{{ m.qtyColor }};">{{ m.qtyStr }}</span>
+          <span style="color:var(--text-muted);">{{ m.local }}</span>
+          <span style="color:var(--text-muted);font-size:12px;">{{ m.user }}</span>
+          <span style="text-align:right;font-weight:700;">{{ m.totalFmt }}</span>
+          <span style="text-align:right;{{ utilShow }}color:var(--color-success);font-weight:700;">{{ m.utilDisplay }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ══════════════ DASHBOARD ══════════════ -->
+<sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+<div style="padding:18px 20px 32px;display:flex;flex-direction:column;gap:16px;">
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div style="flex:1;"><h1 style="margin:0;font:700 24px var(--font-display);">Dashboard</h1><span style="font-size:13px;color:var(--text-muted);">Hoy · lunes 15 jul</span></div>
+    <div onClick="{{ openLock }}" style="cursor:pointer;display:flex;align-items:center;gap:6px;background:{{ lockBg }};color:{{ lockColor }};border:1.5px solid {{ lockBorder }};border-radius:var(--radius-pill);padding:7px 13px;font:700 12px var(--font-body);" style-active="transform:scale(.96)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="{{ lockPath }}"/></svg>
+      {{ lockLabel }}
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;">
+    <div style="background:var(--iw-plum);color:#fff;border-radius:var(--radius-lg);padding:16px 18px;box-shadow:var(--shadow-md);">
+      <div style="font-size:12px;opacity:.75;font-weight:700;">Ventas de hoy</div>
+      <div style="font:700 26px var(--font-display);">{{ stats.ventasTotalFmt }}</div>
+      <div style="font-size:12px;opacity:.8;margin-top:4px;">163 · {{ stats.ventas163Fmt }} &nbsp; 173 · {{ stats.ventas173Fmt }}</div>
+    </div>
+    <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:16px 18px;box-shadow:var(--shadow-sm);">
+      <div style="font-size:12px;color:var(--text-muted);font-weight:700;">Stock total</div>
+      <div style="font:700 26px var(--font-display);">{{ stats.stockTotal }}</div>
+      <div style="font-size:12px;color:var(--color-danger);margin-top:4px;font-weight:700;">{{ stats.alertCount }} alertas de stock bajo</div>
+    </div>
+    <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:16px 18px;box-shadow:var(--shadow-sm);">
+      <div style="font-size:12px;color:var(--text-muted);font-weight:700;">Compras de hoy</div>
+      <div style="font:700 26px var(--font-display);">{{ stats.comprasDiaFmt }}</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">{{ stats.comprasCount }} ingresos de stock</div>
+    </div>
+    <div style="position:relative;background:linear-gradient(135deg,var(--iw-plum),var(--iw-plum-dark));color:#fff;border-radius:var(--radius-lg);padding:16px 18px;box-shadow:var(--shadow-md);overflow:hidden;">
+      <div style="font-size:12px;opacity:.75;font-weight:700;">Utilidad de hoy</div>
+      <div style="font:700 26px var(--font-display);filter:{{ blurUtil }};">{{ stats.utilidadDiaFmt }}</div>
+      <div style="font-size:12px;opacity:.8;margin-top:4px;filter:{{ blurUtil }};">Acumulada {{ stats.utilidadAcumFmt }}</div>
+      <sc-if value="{{ utilLocked }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(41,24,35,.55);backdrop-filter:blur(2px);font:700 13px var(--font-body);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--iw-yellow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Solo administrador
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:{{ dashCols }};gap:14px;">
+    <!-- trend -->
+    <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-sm);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <span style="font:700 15px var(--font-display);">Tendencia de ventas (7 días)</span>
+        <div style="display:flex;gap:12px;font-size:11px;font-weight:700;">
+          <span style="display:flex;align-items:center;gap:5px;color:var(--iw-plum);"><span style="width:10px;height:10px;border-radius:50%;background:var(--iw-plum);"></span>163</span>
+          <span style="display:flex;align-items:center;gap:5px;color:#b58900;"><span style="width:10px;height:10px;border-radius:50%;background:#b58900;"></span>173</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 320 140" width="100%" height="150" preserveAspectRatio="none">
+        <line x1="0" y1="35" x2="320" y2="35" stroke="var(--border-subtle)" stroke-width="1"/>
+        <line x1="0" y1="70" x2="320" y2="70" stroke="var(--border-subtle)" stroke-width="1"/>
+        <line x1="0" y1="105" x2="320" y2="105" stroke="var(--border-subtle)" stroke-width="1"/>
+        <polyline points="{{ trend163 }}" fill="none" stroke="var(--iw-plum)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="{{ trend173 }}" fill="none" stroke="#b58900" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-top:4px;">
+        <sc-for list="{{ trendDays }}" as="d" hint-placeholder-count="7"><span>{{ d.label }}</span></sc-for>
+      </div>
+    </div>
+    <!-- top5 -->
+    <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-sm);">
+      <span style="font:700 15px var(--font-display);">Top 5 más vendidas</span>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px;">
+        <sc-for list="{{ top5 }}" as="t" hint-placeholder-count="5">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ t.rank }}. {{ t.name }}</span><span style="font-weight:700;color:var(--iw-orange);white-space:nowrap;">{{ t.units }} pares</span></div>
+            <div style="height:8px;background:var(--iw-sand);border-radius:var(--radius-pill);overflow:hidden;"><div style="height:100%;width:{{ t.pct }};background:linear-gradient(90deg,#ffd100,#e6b800);border-radius:var(--radius-pill);"></div></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- alerts -->
+  <div style="background:{{ alertBg }};border:1px solid {{ alertBorder }};border-radius:var(--radius-lg);padding:16px 18px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-danger)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <span style="font:700 15px var(--font-display);color:var(--color-danger);">Alertas de stock bajo</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="4">
+        <div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:8px 13px;display:flex;flex-direction:column;">
+          <span style="font-weight:700;font-size:13px;">{{ a.name }}</span>
+          <span style="font-size:11px;color:var(--text-muted);">Talla {{ a.talla }} · quedan <b style="color:var(--color-danger);">{{ a.stock }}</b></span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { buyQty: 1, buyCost: null, sellQty: 1, returnMode: false, returnReason: 'Talla incorrecta', sizes: {}, invSearch: '', histSearch: '', typeFilter: 'Todos' };
+
+  fmt(n){ return '$' + Math.round(n).toLocaleString('es-CO'); }
+  fmtK(n){ return '$' + Math.round(n).toLocaleString('es-CO'); }
+
+  componentDidMount(){
+    // preselect common sizes for new reference demo
+    const s = {}; [38,39,40,41,42].forEach(t => s[t] = true);
+    this.setState({ sizes: s });
+  }
+
+  exportCsv = () => {
+    const p = this.props; const rows = p.movements || [];
+    const head = ['Fecha','Tipo','Referencia','Codigo','Talla','Cantidad','Local','Usuario','Total','Utilidad'];
+    const lines = [head.join(';')];
+    rows.forEach(m => {
+      const util = p.adminUnlocked ? m.utilidad : '';
+      lines.push([m.date, m.type, m.ref, m.code, m.talla, m.qty, m.local, m.user, m.total, util].join(';'));
+    });
+    const csv = '\uFEFF' + lines.join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'historial-movimientos.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  renderVals(){
+    const p = this.props;
+    const scr = p.screen || 'scan';
+    const admin = !!p.adminUnlocked;
+    const scanned = p.scanned || {};
+    const stats = p.stats || {};
+    const catalog = p.catalog || [];
+    const movements = p.movements || [];
+    const mask = v => admin ? v : '••••';
+
+    // ---- scan chips ----
+    const scanChips = catalog.slice(0, 6).map(r => {
+      const talla = [40,41,42,39,38,43][catalog.indexOf(r) % 6];
+      return { code: r.code + '-' + talla, label: r.name.length > 16 ? r.name.slice(0,15)+'…' : r.name,
+        onClick: () => p.pickCode && p.pickCode(r, talla) };
+    });
+
+    // ---- scanned formatted ----
+    const sStock = scanned.sizeStock || 0;
+    const scannedF = Object.assign({}, scanned, {
+      priceFmt: scanned.price != null ? this.fmt(scanned.price) : '',
+      stockColor: sStock === 0 ? 'var(--color-danger)' : (sStock <= (scanned.minStock||3) ? 'var(--color-warning)' : 'var(--text-primary)')
+    });
+
+    // ---- buy ----
+    const buyQty = this.state.buyQty;
+    const buyCost = this.state.buyCost != null ? this.state.buyCost : (scanned.cost || 0);
+    const buyNewStock = sStock + buyQty;
+
+    // ---- sell ----
+    const sellQty = this.state.sellQty;
+    const ret = this.state.returnMode;
+    const sellNewStock = ret ? sStock + sellQty : Math.max(0, sStock - sellQty);
+    const sellTotal = (scanned.price || 0) * sellQty;
+
+    // ---- last move (confirm) ----
+    const lm = p.lastMove || {};
+    const isRet = lm.type === 'Devolución';
+
+    // ---- new reference sizes ----
+    const allSizes = [36,37,38,39,40,41,42,43,44,45];
+    const sizeToggles = allSizes.map(t => {
+      const on = !!this.state.sizes[t];
+      return { talla: t, onClick: () => this.setState(s => ({ sizes: Object.assign({}, s.sizes, { [t]: !s.sizes[t] }) })),
+        bg: on ? 'var(--iw-plum)' : 'var(--surface-card)', color: on ? '#fff' : 'var(--text-secondary)',
+        border: on ? 'var(--iw-plum)' : 'var(--border-subtle)' };
+    });
+    const selSizes = allSizes.filter(t => this.state.sizes[t]);
+    const barcodeRows = selSizes.map(t => ({ talla: t, code: 'AM90-BLK-' + t + '-' + (7300000 + t*137) }));
+
+    // ---- inventory rows ----
+    const term = (this.state.invSearch || '').toLowerCase();
+    const invRows = catalog.filter(r => !term || r.name.toLowerCase().includes(term) || r.code.toLowerCase().includes(term)).map(r => {
+      const total = Object.values(r.sizes).reduce((a,b)=>a+b,0);
+      let statusLabel, statusBg, statusColor, totalColor;
+      if (total === 0){ statusLabel='Agotado'; statusBg='rgba(255,47,26,.12)'; statusColor='var(--color-danger)'; totalColor='var(--color-danger)'; }
+      else if (total <= r.minStock*3){ statusLabel='Stock bajo'; statusBg='rgba(255,144,44,.15)'; statusColor='var(--iw-amber)'; totalColor='var(--iw-amber)'; }
+      else { statusLabel='Disponible'; statusBg='rgba(31,138,91,.12)'; statusColor='var(--color-success)'; totalColor='var(--text-primary)'; }
+      const cells = allSizes.map(t => {
+        const st = r.sizes[t] != null ? r.sizes[t] : 0;
+        const low = st <= r.minStock;
+        return { talla: t, stock: st, bg: st===0?'rgba(255,47,26,.08)':(low?'rgba(255,144,44,.12)':'var(--iw-off-white)'),
+          border: low?'rgba(255,144,44,.4)':'var(--border-subtle)', color: st===0?'var(--color-danger)':(low?'var(--iw-amber)':'var(--text-primary)') };
+      });
+      return { name: r.name, code: r.code, priceFmt: this.fmt(r.price), minStock: r.minStock, totalStock: total,
+        costLabel: admin ? ('· costo ' + this.fmt(r.cost)) : '', statusLabel, statusBg, statusColor, totalColor, cells };
+    });
+
+    // ---- history rows ----
+    const ht = (this.state.histSearch || '').toLowerCase();
+    const tf = this.state.typeFilter;
+    const toneFor = t => t==='Venta'?'var(--iw-orange)':(t==='Compra'?'var(--iw-plum)':'var(--color-danger)');
+    const histRows = movements.filter(m => (tf==='Todos' || m.type===tf) && (!ht || m.ref.toLowerCase().includes(ht) || m.code.toLowerCase().includes(ht))).map(m => ({
+      date: m.date, type: m.type, tone: toneFor(m.type), ref: m.ref, talla: m.talla, local: m.local, user: m.user,
+      qtyStr: (m.type==='Compra'?'+':(m.type==='Devolución'?'+':'−')) + m.qty,
+      qtyColor: m.type==='Venta' ? 'var(--color-danger)' : 'var(--color-success)',
+      totalFmt: this.fmt(m.total), utilDisplay: admin ? this.fmt(m.utilidad) : '•••••' }));
+
+    const typeFilters = ['Todos','Venta','Compra','Devolución'].map(t => {
+      const on = tf === t;
+      return { label: t, onClick: () => this.setState({ typeFilter: t }),
+        bg: on?'var(--iw-plum)':'var(--surface-card)', color: on?'#fff':'var(--text-secondary)', border: on?'var(--iw-plum)':'var(--border-subtle)' };
+    });
+
+    // ---- dashboard ----
+    const trend = stats.trend || [];
+    const maxV = Math.max(1, ...trend.map(d => Math.max(d.l163, d.l173)));
+    const pts = key => trend.map((d,i) => (i*(320/Math.max(1,trend.length-1))).toFixed(0) + ',' + (125 - (d[key]/maxV)*105).toFixed(0)).join(' ');
+    const top5 = (stats.top5 || []).map((t,i) => ({ rank: i+1, name: t.name, units: t.units, pct: Math.round(t.units / (stats.top5[0]?.units||1) * 100) + '%' }));
+    const alerts = (stats.alerts || []).slice(0,6);
+
+    // ---- lock button ----
+    const lockLabel = admin ? 'Datos visibles' : 'Ver costos';
+    const lockPath = admin ? 'M8 10V7a4 4 0 0 1 7-2.6' : 'M8 10V7a4 4 0 0 1 8 0v3';
+
+    const isMobile = p.device === 'mobile';
+
+    return {
+      isScan: scr==='scan', isResult: scr==='scanResult', isBuy: scr==='buy', isSell: scr==='sell',
+      isConfirm: scr==='confirm', isNewRef: scr==='newRef', isInventory: scr==='inventory',
+      isHistory: scr==='history', isDashboard: scr==='dashboard',
+      user: p.user, scanned: scannedF, stats: Object.assign({
+        ventasTotalFmt: this.fmt(stats.ventasTotal||0), ventas163Fmt: this.fmt(stats.ventas163||0), ventas173Fmt: this.fmt(stats.ventas173||0),
+        comprasDiaFmt: this.fmt(stats.comprasDia||0), utilidadDiaFmt: mask(this.fmt(stats.utilidadDia||0)), utilidadAcumFmt: mask(this.fmt(stats.utilidadAcum||0))
+      }, stats),
+
+      // handlers
+      onCamera: () => p.simulateScan && p.simulateScan(),
+      scanChips,
+      backToScan: () => p.go('scan'),
+      backToResult: () => p.go('scanResult'),
+      backToInv: () => p.go('inventory'),
+      onReturn: () => { this.setState({ sellQty:1, returnMode:true }); p.go('sell'); },
+      onSell: () => { this.setState({ sellQty:1, returnMode:false }); p.go('sell'); },
+
+      // buy
+      buyQty, buyCostStr: this.fmt(buyCost).replace('$',''), buyNewStock,
+      incBuy: () => this.setState(s => ({ buyQty: s.buyQty+1 })),
+      decBuy: () => this.setState(s => ({ buyQty: Math.max(1, s.buyQty-1) })),
+      onBuyCost: (e) => { const n = parseInt((e.target.value||'').replace(/\D/g,''))||0; this.setState({ buyCost:n }); },
+      confirmBuy: () => p.confirmMove && p.confirmMove({ type:'Compra', ref:scanned.name, talla:scanned.talla, qty:buyQty, newStock:buyNewStock, total:buyCost*buyQty }),
+
+      // sell
+      sellQty, sellNewStock, sellTotalFmt: this.fmt(sellTotal),
+      incSell: () => this.setState(s => ({ sellQty: s.sellQty+1 })),
+      decSell: () => this.setState(s => ({ sellQty: Math.max(1, s.sellQty-1) })),
+      confirmSell: () => p.confirmMove && p.confirmMove({ type: ret?'Devolución':'Venta', ref:scanned.name, talla:scanned.talla, qty:sellQty, newStock:sellNewStock, total:sellTotal, reason: ret?this.state.returnReason:'' }),
+      isReturn: ret,
+      returnReason: this.state.returnReason,
+      onReturnReason: (e) => this.setState({ returnReason: e.target.value }),
+      sellTag: ret?'DEVOLUCIÓN':'VENTA', sellTitle: ret?'Registrar devolución':'Registrar venta',
+      sellTagBg: ret?'var(--iw-plum)':'var(--iw-yellow)', sellTagText: ret?'#fff':'#17171a', sellCta: ret?'Confirmar devolución':'Confirmar venta',
+      sellStockColor: ret?'var(--color-success)':(sellNewStock<=(scanned.minStock||3)?'var(--iw-amber)':'var(--text-primary)'),
+
+      // confirm
+      cmTitle: isRet?'¡Devolución registrada!':(lm.type==='Compra'?'¡Compra registrada!':'¡Venta registrada!'),
+      cmSub: (lm.qty||0)+' × '+(lm.ref||'')+' · Local '+(p.user||''),
+      cmBg: isRet?'#17171a':'var(--color-success)',
+      lastMove: lm,
+
+      // new ref
+      sizeToggles, barcodeRows, barcodeCount: selSizes.length, noSizes: selSizes.length===0,
+      formCols: '1fr 1fr',
+
+      // inventory
+      invRows, invSearch: this.state.invSearch, invCount: catalog.length,
+      onInvSearch: (e) => this.setState({ invSearch: e.target.value }),
+      onNewRef: () => p.go('newRef'),
+      alertBg: 'rgba(255,47,26,.06)', alertBorder: 'rgba(255,47,26,.18)',
+
+      // history
+      histRows, histSearch: this.state.histSearch, typeFilters,
+      onHistSearch: (e) => this.setState({ histSearch: e.target.value }),
+      exportCsv: this.exportCsv,
+      utilCol: admin ? '96px' : '0px', utilShow: admin ? '' : 'display:none;',
+
+      // dashboard
+      trend163: pts('l163'), trend173: pts('l173'),
+      trendDays: trend.map(d => ({ label: d.d })),
+      top5, alerts,
+      utilLocked: !admin, blurUtil: admin ? 'none' : 'blur(7px)',
+
+      // lock
+      openLock: () => p.openLock && p.openLock(),
+      lockLabel, lockPath,
+      lockBg: admin?'rgba(31,138,91,.12)':'var(--surface-card)', lockColor: admin?'var(--color-success)':'var(--text-secondary)',
+      lockBorder: admin?'rgba(31,138,91,.4)':'var(--border-subtle)',
+
+      dashCols: isMobile ? '1fr' : '1.4fr 1fr'
+    };
+  }
+}
+</script>
+</body>
+</html>
